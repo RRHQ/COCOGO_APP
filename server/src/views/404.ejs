@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>404 — Lost in Space</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/style.css" />
+    </head>
+    <body>
+        <div class="face-wrap" id="faceWrap">
+            <!-- floating sparkles -->
+            <span
+                class="sparkle"
+                style="top: -30px; left: -50px; animation-delay: 0.2s"
+                >✦</span
+            >
+            <span
+                class="sparkle"
+                style="top: -10px; right: -60px; animation-delay: 1.1s"
+                >✧</span
+            >
+            <span
+                class="sparkle"
+                style="top: 40px; left: -80px; animation-delay: 2.1s"
+                >✦</span
+            >
+            <span
+                class="sparkle"
+                style="bottom: 20px; right: -70px; animation-delay: 0.7s"
+                >✧</span
+            >
+
+            <!-- 404 DIGITS + FACE -->
+            <div class="digits">
+                <!-- LEFT 4 -->
+                <div class="d d-four-l" aria-hidden="true">4</div>
+
+                <!-- ZERO = HEAD -->
+                <div class="d-zero" id="head">
+                    <!-- eyebrows -->
+                    <div class="brows" id="browsWrap">
+                        <svg
+                            viewBox="0 0 100 20"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                class="brow-l"
+                                id="browL"
+                                d="M 5 15 Q 25 5 45 12"
+                            />
+                            <path
+                                class="brow-r"
+                                id="browR"
+                                d="M 55 12 Q 75 5 95 15"
+                            />
+                        </svg>
+                    </div>
+
+                    <!-- eyes -->
+                    <div class="eyes" id="eyes">
+                        <div class="eye" id="eyeL">
+                            <div class="pupil" id="pupilL"></div>
+                        </div>
+                        <div class="eye" id="eyeR">
+                            <div class="pupil" id="pupilR"></div>
+                        </div>
+                    </div>
+
+                    <!-- sweat drop -->
+                    <div class="sweat"></div>
+
+                    <!-- mood tag -->
+                    <div class="mood" id="moodTag">lost :(</div>
+                </div>
+
+                <!-- RIGHT 4 -->
+                <div class="d d-four-r" aria-hidden="true">4</div>
+            </div>
+
+            <!-- MOUTH -->
+            <div class="mouth-wrap" id="mouthWrap">
+                <svg
+                    viewBox="0 0 120 40"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                >
+                    <path id="mouthPath" d="M 10 30 Q 60 5 110 30" />
+                </svg>
+            </div>
+
+            <!-- ground shadow -->
+            <div class="shadow"></div>
+        </div>
+
+        <!-- TEXT -->
+        <div class="text-block">
+            <h2>Oops! Page not found.</h2>
+            <p>Looks like this page wandered off somewhere...</p>
+        </div>
+
+        <script src="/js/sketch.js"></script>
+    </body>
+</html>

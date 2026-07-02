@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Transaksi - Kodebayar Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .container-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding-left: 20px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            padding: 6px 12px;
+            background: #f0f0f0;
+            color: #333;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .back-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-paid { background-color: #d4edda; color: #155724; }
+        .status-pending { background-color: #fff3cd; color: #856404; }
+        .status-failed { background-color: #f8d7da; color: #721c24; }
+        .status-completed { background-color: #d1ecf1; color: #0c5460; }
+        .status-processing { background-color: #cfe2ff; color: #084298; }
+
+        .json-viewer {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-wrapper">
+        <div class="sidebar">
+            <div class="sidebar-brand">Kodebayar</div>
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard">Dashboard</a></li>
+                <li><a href="/admin/integration-settings">Integrasi</a></li>
+                <li><a href="/admin/products">Produk</a></li>
+                <li><a href="/admin/transactions" class="active">Transaksi</a></li>
+                <li><a href="/admin/sales-data">Penjualan</a></li>
+                <li><a href="/admin/logout">Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-title">
+                    <a href="/admin/transactions" class="back-btn">← Kembali</a>
+                    Detail Transaksi
+                </div>
+            </div>
+
+            <% if (typeof error !== 'undefined') { %>
+                <div class="card" style="background-color: #f8d7da; color: #721c24;">
+                    <%= error %>
+                </div>
+            <% } else if (typeof transaction !== 'undefined') { %>
+                <div class="card">
+                    <div class="card-title">Informasi Umum</div>
+                    <div class="detail-grid">
+                        <div>
+                            <div class="detail-item">
+                                <div class="detail-label">ID Transaksi</div>
+                                <div class="detail-value"><%= transaction.id %></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Kode Order (Referer)</div>
+                                <div class="detail-value"><%= transaction.refererCode %></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Kode Produk</div>
+                                <div class="detail-value"><%= transaction.productCode %></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Harga</div>
+                                <div class="detail-value">Rp <%= transaction.price.toLocaleString('id-ID') %></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="detail-item">
+                                <div class="detail-label">Tanggal Dibuat</div>
+                                <div class="detail-value"><%= new Date(transaction.createdAt).toLocaleString('id-ID') %></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Status Pembayaran</div>
+                                <div class="detail-value">
+                                    <span class="status-badge status-<%= transaction.paymentStatus %>">
+                                        <%= transaction.paymentStatus %>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Status Transaksi</div>
+                                <div class="detail-value">
+                                    <span class="status-badge status-<%= transaction.transactionStatus %>">
+                                        <%= transaction.transactionStatus %>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Informasi Pembayaran (Dompetx)</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">ID Transaksi Dompetx</div>
+                            <div class="detail-value"><%= transaction.dompetxTransactionId || '-' %></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status Dompetx</div>
+                            <div class="detail-value"><%= transaction.dompetxStatus || '-' %></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Informasi Produk (Digiflazz)</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">ID Transaksi Digiflazz</div>
+                            <div class="detail-value"><%= transaction.digiflazzTransactionId || '-' %></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status Digiflazz</div>
+                            <div class="detail-value"><%= transaction.digiflazzStatus || '-' %></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Serial Number (SN)</div>
+                            <div class="detail-value"><%= transaction.digiflazzSN || '-' %></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Data Customer (Raw JSON)</div>
+                    <div class="json-viewer"><%= transaction.customerData ? JSON.stringify(JSON.parse(transaction.customerData), null, 2) : '{}' %></div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
